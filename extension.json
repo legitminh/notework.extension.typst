@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "typst",
   "name": "Typst",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "edit, lint, and render Typst documents locally",
   "fileExtensions": ["typ"],
   "entry": "runtime.js",
