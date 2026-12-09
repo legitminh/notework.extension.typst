@@ -1,0 +1,20 @@
+{
+  "name": "@notework/extension-typst",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.mjs"
+  },
+  "dependencies": {
+    "@typst-wasm/fonts": "^0.1.0",
+    "typst-wasm": "^1.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "esbuild": "^0.27.0",
+    "fflate": "^0.8.2"
+  },
+  "packageManager": "pnpm@11.25.0"
+}
