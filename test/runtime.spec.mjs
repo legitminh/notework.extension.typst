@@ -26,7 +26,7 @@ test('the local compiler renders Typst to SVG in a browser', { timeout: 120_000 
     await page.goto(`http://127.0.0.1:${address.port}`);
     const result = await page.evaluate(async () => {
       const runtime = await import('/runtime.js');
-      const names = ['engine.core.wasm', 'engine.core2.wasm', 'engine.core3.wasm', 'NewCMMath-Regular.otf', 'NewCMMath-Bold.otf', 'NewCMMath-Book.otf'];
+      const names = ['compiler.wasm', 'renderer.wasm', 'NewCMMath-Regular.otf', 'NewCMMath-Bold.otf', 'NewCMMath-Book.otf'];
       const assets = Object.fromEntries(await Promise.all(names.map(async (name) => [name, new Uint8Array(await (await fetch(`/${name}`)).arrayBuffer())])));
       await runtime.activate(assets);
       return runtime.render('= hello from Notework');

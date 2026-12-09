@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "typst",
   "name": "Typst",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "edit, lint, and render Typst documents locally",
   "fileExtensions": ["typ"],
   "entry": "runtime.js",
-  "engines": ["engine.core.wasm", "engine.core2.wasm", "engine.core3.wasm"],
+  "engines": ["compiler.wasm", "renderer.wasm"],
   "fonts": ["NewCMMath-Regular.otf", "NewCMMath-Bold.otf", "NewCMMath-Book.otf"],
   "capabilities": ["highlight", "diagnostics", "render-svg"],
   "renderModes": ["source", "preview", "mixed", "split"]

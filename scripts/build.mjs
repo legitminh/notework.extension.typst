@@ -11,8 +11,12 @@ await build({ entryPoints: [new URL('../src/runtime.ts', import.meta.url).pathna
   bundle: true, format: 'esm', platform: 'browser', minify: true, external: ['./compiler.wasm'] });
 const manifest = JSON.parse(await readFile(new URL('../extension.json', import.meta.url), 'utf8'));
 const files = { 'runtime.js': new Uint8Array(await readFile(new URL('runtime.js', dist))) };
+const engineSources = {
+  'compiler.wasm': '../node_modules/@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compiler_bg.wasm',
+  'renderer.wasm': '../node_modules/@myriaddreamin/typst-ts-renderer/pkg/typst_ts_renderer_bg.wasm'
+};
 for (const name of manifest.engines) {
-  files[name] = new Uint8Array(await readFile(new URL(`../node_modules/typst-wasm/dist/engine/${name}`, import.meta.url)));
+  files[name] = new Uint8Array(await readFile(new URL(engineSources[name], import.meta.url)));
   await writeFile(new URL(name, dist), files[name]);
 }
 for (const name of manifest.fonts) {
